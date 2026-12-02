@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-02
+
+* **Creation**: Added [Kustomization/apps ArtifactFailed — source-controller evicted by EKS nodegroup rotation (RWO PVC Multi-Attach +…](incidents/kustomization-apps-artifactfailed-source-controller-evicted-by-eks-nodegroup-rotation-rwo-pvc-multi-attach-24f4d65f.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
