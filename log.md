@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-02
+
+* **Creation**: Added [flux-notifications ArtifactFailed — source-controller PVC stuck during EKS node rotation (self-healed)](incidents/flux-notifications-artifactfailed-source-controller-pvc-stuck-during-eks-node-rotation-self-healed-6aa161d1.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
