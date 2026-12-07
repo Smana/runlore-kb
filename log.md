@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-02
+
+* **Creation**: Added [Kustomization/tooling ArtifactFailed — source-controller RWO PVC Multi-Attach during node rotation (recurrence)](incidents/kustomization-tooling-artifactfailed-source-controller-rwo-pvc-multi-attach-during-node-rotation-recurrence-c7080ce5.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
