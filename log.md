@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-11
+
+* **Creation**: Added [\[Pre-existing\] HelmRelease tooling/headlamp Stalled (RetriesExceeded) — context-canceled upgrade, needs --reset…](incidents/pre-existing-helmrelease-tooling-headlamp-stalled-retriesexceeded-context-canceled-upgrade-needs-reset-0fcfbab4.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
