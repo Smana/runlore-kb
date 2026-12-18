@@ -1,6 +1,6 @@
 ---
 type: Playbook
-title: victoria-metrics-k8s-stack-grafana unavailable — Grafana CrashLoopBackOff because a pinned preinstall plugin version is not in the Grafana.com catalog
+title: victoria-metrics-k8s-stack-grafana unavailable — pinned preinstall plugin version not in Grafana.com catalog
 description: 'The Grafana Deployment observability/victoria-metrics-k8s-stack-grafana crash-loops at exit 1 and the victoria-metrics-k8s-stack HelmRelease goes UpgradeFailed — most often a Renovate bump of a grafana.plugins pin (tracked from GitHub releases) names a version the Grafana.com catalog has not published.'
 resource: observability/victoria-metrics-k8s-stack-grafana
 tags: [runlore, playbook, grafana, victoria-metrics-k8s-stack, helmrelease, flux, plugin, crashloopback, renovate, observability]
