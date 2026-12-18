@@ -4,7 +4,7 @@ title: victoria-metrics-k8s-stack-grafana unavailable — Grafana CrashLoopBackO
 description: 'The Grafana Deployment observability/victoria-metrics-k8s-stack-grafana crash-loops at exit 1 and the victoria-metrics-k8s-stack HelmRelease goes UpgradeFailed — most often a Renovate bump of a grafana.plugins pin (tracked from GitHub releases) names a version the Grafana.com catalog has not published.'
 resource: observability/victoria-metrics-k8s-stack-grafana
 tags: [runlore, playbook, grafana, victoria-metrics-k8s-stack, helmrelease, flux, plugin, crashloopback, renovate, observability]
-timestamp: "2026-12-18T18:45:00Z"
+timestamp: "2026-12-18T18:46:00Z"
 ---
 
 ## Symptom
@@ -43,8 +43,8 @@ Most likely first:
 2. **A pin is malformed: `<id> <version>` instead of `<id>@<version>`.** The Grafana Helm chart
    joins `grafana.plugins` with commas into `GF_PLUGINS_PREINSTALL_SYNC`; Grafana splits each
    entry on `@`. A space-separated entry is read as two bare plugin ids, the version half becomes a
-   bogus plugin id, and the fail-hard preinstall path stops Grafana. Same symptom, different log
-   line (an unknown plugin id rather than `versionNotFound`).
+   bogus plugin id, and the fail-hard preinstall path stops Grafana. Same symptom; expect a
+   different error line (an unknown plugin id rather than `versionNotFound`).
 3. **The admin Secret behind `grafana.admin` and `envFromSecret` is missing or incomplete.** Both
    point at `victoria-metrics-k8s-stack-grafana-envvars`, synced from OpenBao
    (`ClusterSecretStore openbao-platform`, key `victoria-metrics/grafana-envvars`). If the
