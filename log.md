@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-20
+
+* **Creation**: Added [ImageGalleryUnavailable — pods CrashLoop on missing AWS S3 credentials (EKS Pod Identity association not yet…](incidents/imagegalleryunavailable-pods-crashloop-on-missing-aws-s3-credentials-eks-pod-identity-association-not-yet-70f8e38e.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
