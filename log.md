@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-24
+
+* **Creation**: Added [Kustomization/room-broker HealthCheckFailed — CNPG cluster bootstrap blocked by non-empty S3 WAL archive (barman…](incidents/kustomization-room-broker-healthcheckfailed-cnpg-cluster-bootstrap-blocked-by-non-empty-s3-wal-archive-barman-904b21ea.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
