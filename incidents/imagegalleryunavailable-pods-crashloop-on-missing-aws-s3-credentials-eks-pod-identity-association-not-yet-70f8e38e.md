@@ -53,7 +53,7 @@ General explanation: [Pod Identity was never injected](../eks-pod-identity-crede
 
 ## Seen again
 
-- [#137](https://github.com/Smana/runlore-kb/pull/137), and on aws-0 on 2026-12-26: one pod created 15 seconds before the other had no credentials and crashed 122 times in five hours, while the second pod had them.
+- [#137](https://github.com/Smana/runlore-kb/pull/137), and on aws-0 on 2026-12-26: one pod created 15 seconds before the other had no credentials and crashed 140 times in six hours, while the second pod had them. Deleting the pods fixed it at once.
 
 ## Unresolved
 
