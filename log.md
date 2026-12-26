@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-26
+
+* **Creation**: Added [HelmRelease model-gateway UpgradeFailed: chart 0.66.0 schema rejects new 'mistral-nano' alias and zero-cost 'nano'…](incidents/helmrelease-model-gateway-upgradefailed-chart-0-66-0-schema-rejects-new-mistral-nano-alias-and-zero-cost-nano-4a50f86d.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
