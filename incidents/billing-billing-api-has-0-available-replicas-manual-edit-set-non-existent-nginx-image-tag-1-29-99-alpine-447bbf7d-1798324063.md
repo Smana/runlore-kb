@@ -5,6 +5,7 @@ description: 'A manual out-of-band edit to Deployment/billing-api changed the co
 resource: billing/billing-api
 affected_resources:
     - storefront/storefront-web
+    - reporting/report-builder
 tags:
     - runlore
     - incident
