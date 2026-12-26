@@ -9,6 +9,9 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 ## 2026-12-26
 
+* **Creation**: Added [the playbook for alerts that fire on a typo](alert-fires-forever-selector-matches-nothing.md). It replaces three entries: `AppWizardUnavailable`, `MetricsServerUnavailable` and `PodinfoNoAvailableReplica`.
+* **Creation**: Added [the playbook for an ExternalSecret key from another environment](externalsecret-key-from-another-environment.md), from the Airflow entry it replaces.
+* **Removal**: the synthetic `RunloreHistoryValidation` test, and the Harbor capacity entry, now an example in [its playbook](helmrelease-terminal-failed-exhausted-retries.md).
 * **Creation**: Added [cert-manager-webhook has no endpoints after its node is lost (single replica)](incidents/cert-manager-webhook-single-replica-evicted-with-its-node.md).
 * **Creation**: Added [external-secrets-webhook has no endpoints after its node is lost (single replica)](incidents/external-secrets-webhook-single-replica-evicted-with-its-node.md).
 * **Creation**: Added [Harbor HelmRelease InstallFailed: CNPG PostgreSQL database cannot bootstrap from S3 WAL archive — barman-cloud…](incidents/harbor-helmrelease-installfailed-cnpg-postgresql-database-cannot-bootstrap-from-s3-wal-archive-barman-cloud-07f9373f.md).
@@ -34,13 +37,13 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 * **Creation**: Added [Kustomization/zitadel HealthCheckFailed — CNPG cluster recovery blocked by non-empty S3 WAL archive (barman…](incidents/kustomization-zitadel-healthcheckfailed-cnpg-cluster-recovery-blocked-by-non-empty-s3-wal-archive-barman-5d199d5e.md).
 
-* **Creation**: Added [AppWizardUnavailable](incidents/appwizardunavailable-5f91671c.md).
+* **Creation**: Added AppWizardUnavailable.
 
-* **Creation**: Added [PodinfoNoAvailableReplica alert is a false positive — rule expression has a typo (deployment="podnfo" instead of…](incidents/podinfonoavailablereplica-alert-is-a-false-positive-rule-expression-has-a-typo-deployment-podnfo-instead-of-a3863358.md).
+* **Creation**: Added PodinfoNoAvailableReplica alert is a false positive — rule expression has a typo (deployment="podnfo" instead of….
 
 ## 2026-11-07
 
-* **Creation**: Added [MetricsServerUnavailable fires on a typo: VMRule runlore-kb-seed queries deployment="metrics-servr" (missing 'e'),…](incidents/metricsserverunavailable-fires-on-a-typo-vmrule-runlore-kb-seed-queries-deployment-metrics-servr-missing-e-5707f78e.md).
+* **Creation**: Added MetricsServerUnavailable fires on a typo: VMRule runlore-kb-seed queries deployment="metrics-servr" (missing 'e'),….
 
 ## 2026-08-20
 
@@ -52,12 +55,12 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 ## 2026-07-07
 
-* **Creation**: Added [RunloreHistoryValidation — synthetic validation alert, no real incident (namespace/workload do not exist)](incidents/runlorehistoryvalidation-synthetic-validation-alert-no-real-incident-namespace-workload-do-not-exist-d383a759.md).
+* **Creation**: Added RunloreHistoryValidation — synthetic validation alert, no real incident (namespace/workload do not exist).
 
 ## 2026-07-10
 
 * **Cleanup**: Removed `harborregistrydown.md` — a duplicate of [Harbor Registry Down due to IAM Access Key Quota Limit](harbor-registry-down-due-to-iam-access-key-quota-limit.md) (same IAM-quota incident, older resource-less format).
-* **Fix**: [Harbor HelmRelease stuck InstallFailed](harbor-helmrelease-terminal-failed.md) and [Application/airflow Degraded](application-airflow-degraded.md) now carry the required `resource:` and `## Symptom` / `## Cause` sections, so the indexer stops dropping them.
+* **Fix**: Harbor HelmRelease stuck InstallFailed and Application/airflow Degraded now carry the required `resource:` and `## Symptom` / `## Cause` sections, so the indexer stops dropping them.
 * **CI**: Added `.github/workflows/validate-kb.yml` — every PR is now checked by RunLore's own `lore validate-kb`.
 
 ## 2026-07-13

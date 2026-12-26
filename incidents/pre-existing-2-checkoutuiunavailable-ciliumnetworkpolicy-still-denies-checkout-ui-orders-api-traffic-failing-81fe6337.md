@@ -1,7 +1,7 @@
 ---
 type: Incident
-title: '[PRE-EXISTING #2] CheckoutUiUnavailable: CiliumNetworkPolicy still denies checkout-ui→orders-api traffic, failing…'
-description: The CiliumNetworkPolicy demo/orders-api-allow-payments-only is STILL active and STILL denies checkout-ui's traffic to orders-api, exactly as concluded in the previous investigation ~1h13m ago — the fault was never remediated. The policy selects orders-api endpoints (endpointSelector matchLabels app=orders-api) and permits ingress ONLY from app=payments-worker pods on TCP/9898. checkout-ui (app=checkout-ui) is not in the allowlist, so Cilium drops its readiness-probe calls to orders-api (POLICY_DENIED), the probe never succeeds, the pod stays Running/ready=0/1, and the Deployment reports 0 available replicas. The policy's Valid condition lastTransitionTime is 2026-08-20T11:09:54Z — it has been enforced continuously since well before the first occurrence.
+title: 'A CiliumNetworkPolicy that omits a caller makes it fail its readiness probe (checkout-ui → orders-api)'
+description: 'The policy demo/orders-api-allow-payments-only admits only payments-worker to orders-api on TCP/9898. checkout-ui is not on the list, so Cilium drops its calls (POLICY_DENIED), its readiness probe fails and the Deployment has no available replica. orders-api itself is healthy.'
 resource: demo/orders-api-allow-payments-only
 alert_resource: demo/checkout-ui
 tags:
