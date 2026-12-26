@@ -7,6 +7,10 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-26
+
+* **Creation**: Added [Kustomization/agent-factory HealthCheckFailed — agent-factory pods crash-loop on startup preflight…](incidents/kustomization-agent-factory-healthcheckfailed-agent-factory-pods-crash-loop-on-startup-preflight-0e9430b8.md).
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
