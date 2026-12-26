@@ -50,8 +50,13 @@ Affected resource: HelmRelease security/zitadel
 
 ## Resolution
 
-- Clear the stale WAL archive from the S3 backup destination for the xplane-zitadel-cnpg-cluster server so barman finds an empty archive as expected. The S3 path can be determined from the CNPG Cluster spec's backup configuration (barmanObjectStore.destinationPath). Either delete the WAL files under that prefix (if they belong to a previous/deleted cluster) or change the cluster to restore from the correct backup. Once the S3 archive is clean, CNPG should successfully complete recovery, the cluster will become Ready, and the zitadel HelmRelease pre-install Job will be able to connect to the database. Then reconcile the HelmRelease: `flux -n security reconcile helmrelease zitadel --force` (or `--reset` if install retries are exhausted). (reversible=true)
-- After fixing the CNPG cluster (root cause #1), reconcile the HelmRelease to trigger a fresh install: `flux -n security reconcile helmrelease zitadel --force`. If that fails, escalate to `flux -n security reconcile helmrelease zitadel --reset` to clear exhausted install failure counters. If helm release storage is wedged, `helm -n security uninstall zitadel` first, then the --reset reconcile. (reversible=true)
+**Do not delete anything from the backup bucket to get past this error.** Folders named `*-pre-destroy` or with a date are the backups databases are restored from, and may be the only copy. An earlier version of this entry advised clearing the archive. That was wrong.
+
+1. Read which folder the cluster writes to, and which one it restores from:
+   `kubectl -n <namespace> get clusters.postgresql.cnpg.io <name> -o yaml`, fields `spec.plugins[].parameters.serverName` and `spec.bootstrap.recovery.source`.
+2. Since cloud-native-ref #1969 (2026-09-04), each new cluster writes to its own folder, `<cluster name>-<id>`, so an old cluster can no longer cause this. If the error comes back, list that folder and find out what wrote to it before you change anything.
+3. If the cluster writes to a folder another cluster used, give it a new `serverName`. The old backups stay where they are.
+4. Once the database is healthy, clear the failed release: `flux -n security reconcile helmrelease zitadel --reset`.
 
 ## Unresolved
 
@@ -62,3 +67,6 @@ Affected resource: HelmRelease security/zitadel
 
 [1] No GitOps change detected — this is a data/state issue in the S3 WAL archive, not a config change. what_changed(security) and what_changed(flux-system/zitadel) returned 'no changes found'.
 
+## Also seen in
+
+- [#238](https://github.com/Smana/runlore-kb/pull/238), for `agent-system/xplane-rooms-cnpg-cluster`. Its advice to delete the archive must not be followed.

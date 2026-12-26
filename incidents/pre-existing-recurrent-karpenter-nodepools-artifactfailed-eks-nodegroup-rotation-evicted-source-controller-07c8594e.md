@@ -1,8 +1,24 @@
 ---
 type: Incident
-title: '[Pre-existing/recurrent] karpenter-nodepools ArtifactFailed — EKS nodegroup rotation evicted source-controller…'
+title: 'source-controller cannot restart while its volume is still attached to a lost node (ArtifactFailed)'
 description: EKS managed-nodegroup node rotation (CompleteLifecycleAction by EKS → TerminateInstances by AutoScaling at 12:17:05 for i-0ed61cfb12dc28953) evicted the source-controller pod. Its RWO EBS PVC (pvc-2fef3d77...) is node-affinity-bound and got stuck with a Multi-Attach error (volume still exclusively attached to the terminating node), causing ~6 min of source-controller downtime. With source-controller unavailable, the ExternalArtifact/infra-artifact source could not be served, and karpenter-nodepools reported ArtifactFailed ('Source is not ready, artifact not found'). Self-healed once the volume detached and the pod rescheduled to ip-10-0-4-218 at 12:17:10.
-resource: flux-system/karpenter-nodepools
+resource: flux-system/source-controller
+alert_resource: flux-system/karpenter-nodepools
+affected_resources:
+    - agent-system/agent-factory
+    - crossplane-system/crossplane
+    - flux-system/agent-platform
+    - flux-system/agent-runtime
+    - flux-system/apps
+    - flux-system/flux-notifications
+    - flux-system/flux-sources
+    - flux-system/karpenter-nodepools
+    - flux-system/security-openbao
+    - flux-system/tooling
+    - flux-system/tooling-factory-slack-app
+    - karpenter/karpenter
+    - security/cert-manager
+    - tooling/harbor
 tags:
     - runlore
     - incident
@@ -58,3 +74,18 @@ Affected resource: Kustomization flux-system/karpenter-nodepools
 
 [1] No GitOps change; EKS nodegroup rotation at 2026-09-08T12:17:04Z (CompleteLifecycleAction by EKS)
 
+## Also seen in
+
+- [#125](https://github.com/Smana/runlore-kb/pull/125)
+- [#178](https://github.com/Smana/runlore-kb/pull/178)
+- [#179](https://github.com/Smana/runlore-kb/pull/179)
+- [#180](https://github.com/Smana/runlore-kb/pull/180)
+- [#181](https://github.com/Smana/runlore-kb/pull/181)
+- [#191](https://github.com/Smana/runlore-kb/pull/191)
+- [#201](https://github.com/Smana/runlore-kb/pull/201)
+- [#202](https://github.com/Smana/runlore-kb/pull/202)
+- [#207](https://github.com/Smana/runlore-kb/pull/207)
+- [#208](https://github.com/Smana/runlore-kb/pull/208)
+- [#209](https://github.com/Smana/runlore-kb/pull/209)
+- [#210](https://github.com/Smana/runlore-kb/pull/210)
+- [#211](https://github.com/Smana/runlore-kb/pull/211)

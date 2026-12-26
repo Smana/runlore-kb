@@ -7,6 +7,17 @@ description: Chronological record of catalog changes (one line per ingest/curati
 
 # Change log
 
+## 2026-12-26
+
+* **Creation**: Added [cert-manager-webhook has no endpoints after its node is lost (single replica)](incidents/cert-manager-webhook-single-replica-evicted-with-its-node.md).
+* **Creation**: Added [external-secrets-webhook has no endpoints after its node is lost (single replica)](incidents/external-secrets-webhook-single-replica-evicted-with-its-node.md).
+* **Creation**: Added [Harbor HelmRelease InstallFailed: CNPG PostgreSQL database cannot bootstrap from S3 WAL archive — barman-cloud…](incidents/harbor-helmrelease-installfailed-cnpg-postgresql-database-cannot-bootstrap-from-s3-wal-archive-barman-cloud-07f9373f.md).
+* **Creation**: Added [image-gallery pods crash because they started before their AWS access was ready (Pod Identity)](incidents/imagegalleryunavailable-pods-crashloop-on-missing-aws-s3-credentials-eks-pod-identity-association-not-yet-70f8e38e.md).
+* **Creation**: Added [Kyverno blocks all pod creation after a node is lost (both replicas on one node)](incidents/kyverno-admission-controller-replicas-on-one-node.md).
+* **Revision**: [source-controller cannot restart while its volume is still attached to a lost node (ArtifactFailed)](incidents/pre-existing-recurrent-karpenter-nodepools-artifactfailed-eks-nodegroup-rotation-evicted-source-controller-07c8594e.md): now names the resource to blame and lists 14 affected ones.
+* **Revision**: [Kustomization/zitadel HealthCheckFailed — CNPG cluster recovery blocked by non-empty S3 WAL archive (barman…](incidents/kustomization-zitadel-healthcheckfailed-cnpg-cluster-recovery-blocked-by-non-empty-s3-wal-archive-barman-5d199d5e.md): no longer advises deleting backups.
+* **Revision**: [HelmRelease terminal failure](helmrelease-terminal-failed-exhausted-retries.md): added the cancelled-upgrade variant.
+
 ## 2026-11-08
 
 * **Creation**: Added [AgentFleetTokenSpendHigh — runaway agent run xplane-run-mb6bstvz burning 6.36M input tokens in retry loop](incidents/agentfleettokenspendhigh-runaway-agent-run-xplane-run-mb6bstvz-burning-6-36m-input-tokens-in-retry-loop-9d0dee6c.md).
