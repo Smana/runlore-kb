@@ -3,6 +3,8 @@ type: Incident
 title: billing/billing-api has 0 available replicas — manual edit set non-existent nginx image tag (1.29.99-alpine),…
 description: 'A manual out-of-band edit to Deployment/billing-api changed the container image to ''public.ecr.aws/docker/library/nginx:1.29.99-alpine'', a non-existent image tag (nginx 1.29.99 has never been published). The kubelet cannot pull the image — the registry returns NotFound — so the pod stays in ImagePullBackOff and the Deployment has 0 of 1 replicas available. The workload_ownership tool confirms the Deployment live spec has DRIFTED from its last kubectl-applied configuration (a manual edit), and no GitOps object or Git change is responsible: what_changed found no GitOps object managing the billing namespace, and the Deployment carries no Flux/Argo tracking labels.'
 resource: billing/billing-api
+affected_resources:
+    - storefront/storefront-web
 tags:
     - runlore
     - incident
