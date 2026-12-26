@@ -53,6 +53,13 @@ stops retrying, *even after* the root cause is fixed, because the failure counte
 - Each `--reset` is a single reversible reconcile, but **bulk resets across shared/production
   namespaces should be human-approved** — scope and run them deliberately, not in one blind sweep.
 
+# Example: Harbor
+
+`tooling/harbor` timed out waiting for its Deployments while Karpenter could not add nodes (see
+[[karpenter-ec2nodeclass-ami-not-found]]), and stayed failed after the nodes were back. Helm had one revision,
+`failed`, so there was nothing to roll back to: `helm uninstall`, then `flux reconcile ... --reset`. The 37 restarts of
+`harbor-core` were a consequence, because its database and cache were still Pending.
+
 # Variant: an upgrade cancelled by another reconciliation
 
 The message is `Helm upgrade failed ... context canceled`, then `RetriesExceeded` ("Failed to upgrade after 1 attempt(s)"). Something reconciled the release again a few seconds into the upgrade: a new chart version, or a Secret used in `valuesFrom` that was just created. Without `spec.upgrade.remediation`, Flux does not retry, so one cancelled upgrade is enough to stall the release.
