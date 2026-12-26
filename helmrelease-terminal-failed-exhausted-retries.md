@@ -53,6 +53,12 @@ stops retrying, *even after* the root cause is fixed, because the failure counte
 - Each `--reset` is a single reversible reconcile, but **bulk resets across shared/production
   namespaces should be human-approved** — scope and run them deliberately, not in one blind sweep.
 
+# Variant: an upgrade cancelled by another reconciliation
+
+The message is `Helm upgrade failed ... context canceled`, then `RetriesExceeded` ("Failed to upgrade after 1 attempt(s)"). Something reconciled the release again a few seconds into the upgrade: a new chart version, or a Secret used in `valuesFrom` that was just created. Without `spec.upgrade.remediation`, Flux does not retry, so one cancelled upgrade is enough to stall the release.
+
+The pods are often healthy. `--reset` clears it, and `spec.upgrade.remediation.retries: 3` prevents it. Seen on `flux-system/flux-operator` ([#222](https://github.com/Smana/runlore-kb/pull/222), [#223](https://github.com/Smana/runlore-kb/pull/223)) and `tooling/headlamp` ([#226](https://github.com/Smana/runlore-kb/pull/226)).
+
 # Prevention
 
 - Raise `spec.install.timeout` / `spec.upgrade.timeout` for slow-starting charts so transient
